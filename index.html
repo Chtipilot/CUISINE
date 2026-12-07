@@ -1295,6 +1295,7 @@
   <section class="panel" id="panel-congolais"></section>
   <section class="panel" id="panel-pain_au_lait_raisin"></section>
   <section class="panel" id="panel-muffins_anglais"></section>
+  <section class="panel" id="panel-pizza"></section>
   <section class="panel" id="panel-madeleines"></section>
   <section class="panel" id="panel-bourguignon"></section>
   <section class="panel" id="panel-blanquette"></section>
@@ -1382,6 +1383,7 @@ const UI = {
     pain:{fr:"PAIN mixte", en:"Mixed Bread", de:"Mischbrot", th:"ขนมปังผสม"},
     pain_au_lait_raisin:{fr:"Pain au Lait", en:"Milk Bread", de:"Milchbrötchen", th:"ขนมปังนม"},
     muffins_anglais:{fr:"Muffins anglais", en:"English Muffins", de:"Englische Muffins", th:"อิงลิชมัฟฟิน"},
+    pizza:{fr:"Pâte à pizza", en:"Pizza Dough", de:"Pizzateig", th:"แป้งพิซซ่า"},
     madeleines:{fr:"Madeleines", en:"Madeleines", de:"Madeleines", th:"มาเดอลีน"},
     bourguignon:{fr:"Bourguignon", en:"Bourguignon", de:"Bourguignon", th:"เนื้อตุ๋นไวน์แดง"},
     blanquette:{fr:"Blanquette", en:"Blanquette", de:"Blanquette", th:"บลองเก็ต"},
@@ -1401,9 +1403,9 @@ const UI = {
   accueilCategories:{
     pain:{
       label:{fr:"Pain", en:"Bread", de:"Brot", th:"ขนมปัง"},
-      desc:{fr:"Baguette, PAIN mixte, Pain au Lait, Muffins anglais", en:"Baguette, Mixed Bread, Milk Bread, English Muffins", de:"Baguette, Mischbrot, Milchbrötchen, Englische Muffins", th:"บาแกตต์, ขนมปังผสม, ขนมปังนม, อิงลิชมัฟฟิน"},
+      desc:{fr:"Baguette, PAIN mixte, Pain au Lait, Muffins anglais, Pâte à pizza", en:"Baguette, Mixed Bread, Milk Bread, English Muffins, Pizza Dough", de:"Baguette, Mischbrot, Milchbrötchen, Englische Muffins, Pizzateig", th:"บาแกตต์, ขนมปังผสม, ขนมปังนม, อิงลิชมัฟฟิน, แป้งพิซซ่า"},
       icon:"🥖",
-      recipes:["baguette","pain","pain_au_lait_raisin","muffins_anglais"],
+      recipes:["baguette","pain","pain_au_lait_raisin","muffins_anglais","pizza"],
     },
     gateau:{
       label:{fr:"Gâteau", en:"Cake", de:"Kuchen", th:"เค้ก"},
@@ -1684,9 +1686,10 @@ const UNITS = {
 };
 
 /* ===================== VERSION ===================== */
-const APP_VERSION = "01.06.008";
-const APP_VERSION_DATE = "10 octobre 2026";
+const APP_VERSION = "01.07.000";
+const APP_VERSION_DATE = "7 décembre 2026";
 const CHANGELOG = [
+  { version:"01.07.000", date:"7 décembre 2026", note:"Nouvelle recette : Pâte à pizza, catégorie Pain. 300 g de farine, 180 ml d'eau (60 % d'hydratation), 1 g de levure SAF, 7 g de sel, 10 g d'huile d'olive, 3 g de sucre. Pétrissage 15 min à température ambiante, fermentation lente 12h au réfrigérateur, division en pâtons de ~250 g, cuisson 10-12 min à 250°C. 2 pizzas de 28 cm (ajustable), nutrition calculée pour la pâte seule, minuteurs sur chaque phase. Photo à ajouter ultérieurement." },
   { version:"01.06.008", date:"10 octobre 2026", note:"Gâteau aux Raisins renommé « Brioche aux raisins » (Raisin Brioche / Rosinenbrioche / บริยอชลูกเกด) : titre de la recette, nom court et liste de la catégorie Gâteau." },
   { version:"01.06.007", date:"10 octobre 2026", note:"Pain au lait SIGNATURE : « poudre à lever » remplacée par « levure SAF Instant » dans la liste d'ingrédients (mention barrée retirée) et dans les étapes 1 et 2, dans les 4 langues." },
   { version:"01.06.006", date:"10 octobre 2026", note:"Pain au lait SIGNATURE : suppression des raisins secs (ingrédient, étape d'incorporation, titre de la section 6 devenu « Dégazage »). Pâton ramené à ~525 g, soit 8 pains d'environ 65 g. Nutrition recalculée sans raisins (322 kcal/100 g, 308 kcal par pain). Minuteurs réindexés." },
@@ -2839,6 +2842,149 @@ const recipes = {
       2:105,  // Levée (1h30 à 2h)
       7:5,    // Cuisson première face
       8:5,    // Cuisson deuxième face
+    },
+  },
+
+  pizza: {
+    title:{fr:"Pâte à pizza", en:"Pizza Dough", de:"Pizzateig", th:"แป้งพิซซ่า"},
+    tag:{fr:"2 pizzas de 28 cm, pâtons d'environ 250 g — fermentation lente 12h au réfrigérateur", en:"2 pizzas, 28 cm each, dough balls of about 250 g — slow 12h fermentation in the refrigerator", de:"2 Pizzen à 28 cm, Teiglinge von je etwa 250 g — langsame Gare 12 Std. im Kühlschrank", th:"พิซซ่า 2 ถาด ขนาด 28 ซม. ก้อนแป้งละประมาณ 250 กรัม — หมักช้าในตู้เย็น 12 ชั่วโมง"},
+    unitLabel:{fr:"Nombre de pizzas (28 cm) souhaité", en:"Number of pizzas (28 cm) desired", de:"Gewünschte Anzahl Pizzen (28 cm)", th:"จำนวนพิซซ่า (28 ซม.) ที่ต้องการ"},
+    baseCount:2, min:1, max:12, step:1,
+
+    nutrition:{
+      per100:{kcal:239, protein:6.2, carbs:46.4, sugars:0.8, fat:2.6, sat:0.4, fiber:1.7},
+      perUnit:{kcal:598, protein:15.7, carbs:116.2, sugars:1.9, fat:6.5, sat:0.9, fiber:4.2},
+    },
+
+    photo:"PHOTO_A_AJOUTER", // TODO : remplacer par la photo compressée en base64
+
+    ingredients:[
+      {fr:"Farine tout usage", en:"All-purpose flour", de:"Allzweckmehl", th:"แป้งอเนกประสงค์", base:300, unit:"g",
+       prod:{fr:"Blue Cherry All Purpose Flour", en:"Blue Cherry All Purpose Flour", de:"Blue Cherry All Purpose Flour", th:"Blue Cherry All Purpose Flour"}},
+      {fr:"Eau", en:"Water", de:"Wasser", th:"น้ำ", base:180, unit:"ml",
+       prod:{fr:"Eau du robinet filtrée ou eau en bouteille", en:"Filtered tap water or bottled water", de:"Gefiltertes Leitungswasser oder Flaschenwasser", th:"น้ำประปากรองหรือน้ำดื่มบรรจุขวด"}},
+      {fr:"Levure de boulanger déshydratée", en:"Dried baker's yeast", de:"Trockenhefe", th:"ยีสต์แห้ง", base:1, unit:"g",
+       prod:{fr:"Levure SAF Instant", en:"Instant SAF yeast", de:"Instanthefe SAF", th:"ยีสต์สำเร็จรูป SAF"}},
+      {fr:"Sel fin", en:"Fine salt", de:"Feines Salz", th:"เกลือป่น", base:7, unit:"g",
+       prod:{fr:"Non listé — à ajouter", en:"Not listed — to buy", de:"Nicht gelistet — zu besorgen", th:"ยังไม่มีในคลัง — ต้องซื้อเพิ่ม"}},
+      {fr:"Huile d'olive", en:"Olive oil", de:"Olivenöl", th:"น้ำมันมะกอก", base:10, unit:"g",
+       prod:{fr:"Non listée — à ajouter", en:"Not listed — to buy", de:"Nicht gelistet — zu besorgen", th:"ยังไม่มีในคลัง — ต้องซื้อเพิ่ม"}},
+      {fr:"Sucre en poudre", en:"Granulated sugar", de:"Zucker", th:"น้ำตาลทรายละเอียด", base:3, unit:"g",
+       prod:{fr:"Non listé — à ajouter", en:"Not listed — to buy", de:"Nicht gelistet — zu besorgen", th:"ยังไม่มีในคลัง — ต้องซื้อเพิ่ม"}},
+    ],
+    equipment:{
+      fr:[
+        "Batteur avec crochet pétrisseur (ou pétrissage à la main).",
+        "Boîte hermétique légèrement huilée pour le réfrigérateur.",
+        "Four Worldtech (250°C max) et sa plaque.",
+        "Corne ou coupe-pâte, balance de cuisine.",
+      ],
+      en:[
+        "Stand mixer with dough hook (or knead by hand).",
+        "Lightly oiled airtight container for the refrigerator.",
+        "Worldtech oven (250°C max) and its baking tray.",
+        "Dough scraper, kitchen scale.",
+      ],
+      de:[
+        "Küchenmaschine mit Knethaken (oder von Hand kneten).",
+        "Leicht geölte, luftdichte Dose für den Kühlschrank.",
+        "Worldtech-Ofen (max. 250°C) mit Backblech.",
+        "Teigschaber, Küchenwaage.",
+      ],
+      th:[
+        "เครื่องผสมพร้อมหัวตะขอนวดแป้ง (หรือนวดด้วยมือ)",
+        "กล่องปิดสนิททาน้ำมันบาง ๆ สำหรับเก็บในตู้เย็น",
+        "เตาอบ Worldtech (สูงสุด 250°C) พร้อมถาดอบ",
+        "ที่ตัดแป้ง และตาชั่งในครัว",
+      ],
+    },
+    steps:{
+      fr:[
+        {head:"1 — Pétrissage (15 min, à température ambiante)"},
+        "Dans le bol, mélanger la farine, le sucre et la levure. Ajouter l'eau, puis le sel (éviter le contact direct entre le sel et la levure).",
+        "Pétrir 15 minutes à température ambiante. Ajouter l'huile d'olive après environ 5 minutes de pétrissage. La pâte doit être lisse, souple et se décoller des parois.",
+        {head:"2 — Fermentation lente au réfrigérateur (12h)"},
+        "Former une boule, la déposer dans la boîte légèrement huilée et fermer hermétiquement.",
+        "Placer au réfrigérateur pendant 12 heures.",
+        {head:"3 — Division et remise en température"},
+        "Sortir la pâte du réfrigérateur et la diviser en pâtons d'environ 250 g (un par pizza). Bouler chaque pâton.",
+        "Couvrir et laisser reposer environ 1 heure à température ambiante, pour que la pâte se détende et s'étale facilement.",
+        "Environ 30 minutes avant la fin du repos, préchauffer le four Worldtech à 250°C avec la plaque à l'intérieur.",
+        {head:"4 — Façonnage et garniture"},
+        "Sur un plan de travail fariné, étaler chaque pâton à la main, du centre vers les bords, jusqu'à 28 cm, en gardant un bord un peu plus épais. Éviter le rouleau, qui chasse les bulles d'air.",
+        "Garnir selon vos envies (sauce tomate, mozzarella, etc.), sans surcharger le centre.",
+        {head:"5 — Cuisson"},
+        "Déposer la pizza sur la plaque chaude et cuire 10 à 12 minutes à 250°C, jusqu'à ce que le bord soit bien doré et le fromage bouillonnant.",
+        "Laisser reposer 1 à 2 minutes avant de découper. Bonne dégustation !",
+      ],
+      en:[
+        {head:"1 — Kneading (15 min, at room temperature)"},
+        "In the bowl, mix the flour, sugar and yeast. Add the water, then the salt (avoid direct contact between the salt and the yeast).",
+        "Knead for 15 minutes at room temperature. Add the olive oil after about 5 minutes of kneading. The dough should be smooth, supple and come away from the sides of the bowl.",
+        {head:"2 — Slow fermentation in the refrigerator (12h)"},
+        "Shape into a ball, place it in the lightly oiled container and close it tightly.",
+        "Put it in the refrigerator for 12 hours.",
+        {head:"3 — Dividing and bringing to room temperature"},
+        "Take the dough out of the refrigerator and divide it into dough balls of about 250 g (one per pizza). Shape each one into a tight ball.",
+        "Cover and leave to rest for about 1 hour at room temperature, so the dough relaxes and stretches easily.",
+        "About 30 minutes before the end of the rest, preheat the Worldtech oven to 250°C with the baking tray inside.",
+        {head:"4 — Shaping and topping"},
+        "On a floured surface, stretch each dough ball by hand, from the centre outwards, to 28 cm, keeping a slightly thicker rim. Avoid the rolling pin, which pushes out the air bubbles.",
+        "Add your toppings (tomato sauce, mozzarella, etc.), without overloading the centre.",
+        {head:"5 — Baking"},
+        "Place the pizza on the hot tray and bake for 10 to 12 minutes at 250°C, until the rim is nicely golden and the cheese is bubbling.",
+        "Leave to rest for 1 to 2 minutes before slicing. Enjoy!",
+      ],
+      de:[
+        {head:"1 — Kneten (15 Min., bei Raumtemperatur)"},
+        "In der Schüssel Mehl, Zucker und Hefe vermischen. Das Wasser und dann das Salz hinzufügen (direkten Kontakt zwischen Salz und Hefe vermeiden).",
+        "15 Minuten bei Raumtemperatur kneten. Das Olivenöl nach etwa 5 Minuten Kneten hinzufügen. Der Teig soll glatt und geschmeidig sein und sich vom Schüsselrand lösen.",
+        {head:"2 — Langsame Gare im Kühlschrank (12 Std.)"},
+        "Zu einer Kugel formen, in die leicht geölte Dose legen und luftdicht verschließen.",
+        "12 Stunden in den Kühlschrank stellen.",
+        {head:"3 — Teilen und Temperieren"},
+        "Den Teig aus dem Kühlschrank nehmen und in Teiglinge von etwa 250 g teilen (einer pro Pizza). Jeden Teigling rund schleifen.",
+        "Abdecken und etwa 1 Stunde bei Raumtemperatur ruhen lassen, damit sich der Teig entspannt und leicht ausziehen lässt.",
+        "Etwa 30 Minuten vor Ende der Ruhezeit den Worldtech-Ofen mit dem Blech darin auf 250°C vorheizen.",
+        {head:"4 — Formen und Belegen"},
+        "Auf einer bemehlten Arbeitsfläche jeden Teigling von Hand von der Mitte nach außen auf 28 cm ausziehen und dabei einen etwas dickeren Rand lassen. Kein Nudelholz verwenden, es drückt die Luftblasen heraus.",
+        "Nach Belieben belegen (Tomatensauce, Mozzarella usw.), die Mitte nicht überladen.",
+        {head:"5 — Backen"},
+        "Die Pizza auf das heiße Blech legen und 10 bis 12 Minuten bei 250°C backen, bis der Rand schön goldbraun ist und der Käse Blasen wirft.",
+        "1 bis 2 Minuten ruhen lassen, dann schneiden. Guten Appetit!",
+      ],
+      th:[
+        {head:"1 — นวดแป้ง (15 นาที ที่อุณหภูมิห้อง)"},
+        "ในชามผสม ผสมแป้ง น้ำตาล และยีสต์เข้าด้วยกัน เติมน้ำ แล้วจึงใส่เกลือ (หลีกเลี่ยงไม่ให้เกลือสัมผัสยีสต์โดยตรง)",
+        "นวดแป้ง 15 นาทีที่อุณหภูมิห้อง ใส่น้ำมันมะกอกหลังจากนวดไปประมาณ 5 นาที แป้งควรเนียน นุ่ม และไม่ติดขอบชาม",
+        {head:"2 — หมักช้าในตู้เย็น (12 ชั่วโมง)"},
+        "ปั้นแป้งเป็นก้อนกลม ใส่ในกล่องที่ทาน้ำมันบาง ๆ แล้วปิดฝาให้สนิท",
+        "นำเข้าตู้เย็น 12 ชั่วโมง",
+        {head:"3 — แบ่งแป้งและพักให้ได้อุณหภูมิห้อง"},
+        "นำแป้งออกจากตู้เย็น แบ่งเป็นก้อนละประมาณ 250 กรัม (หนึ่งก้อนต่อพิซซ่าหนึ่งถาด) แล้วปั้นแต่ละก้อนให้กลมตึง",
+        "ปิดคลุมและพักไว้ที่อุณหภูมิห้องประมาณ 1 ชั่วโมง เพื่อให้แป้งคลายตัวและยืดได้ง่าย",
+        "ประมาณ 30 นาทีก่อนครบเวลาพัก อุ่นเตาอบ Worldtech ที่ 250°C โดยวางถาดอบไว้ในเตา",
+        {head:"4 — ขึ้นรูปและใส่หน้า"},
+        "โรยแป้งบนพื้นที่ทำงาน ใช้มือกดและยืดแป้งแต่ละก้อนจากตรงกลางออกไปด้านนอกจนได้ 28 ซม. โดยเว้นขอบให้หนากว่าเล็กน้อย ไม่ควรใช้ไม้คลึงเพราะจะไล่ฟองอากาศออก",
+        "ใส่หน้าตามชอบ (ซอสมะเขือเทศ มอซซาเรลลา ฯลฯ) ไม่ใส่ตรงกลางมากเกินไป",
+        {head:"5 — อบ"},
+        "วางพิซซ่าบนถาดร้อน อบ 10-12 นาทีที่ 250°C จนขอบเป็นสีเหลืองทองและชีสเดือดเป็นฟอง",
+        "พักไว้ 1-2 นาทีก่อนหั่น ขอให้อร่อย !",
+      ],
+    },
+    note:{
+      fr:"Levure : 1 g pour 300 g de farine est volontairement très peu — c'est la fermentation lente de 12h au réfrigérateur qui fait le travail et donne le goût. Ne pas sortir la pâte plus tôt. En Thaïlande, la chaleur accélère la remise en température : vérifier les pâtons dès 45 minutes. Valeurs nutritionnelles calculées pour la pâte seule, sans garniture.",
+      en:"Yeast: 1 g for 300 g of flour is deliberately very little — the slow 12h fermentation in the refrigerator does the work and builds the flavour. Do not take the dough out early. In Thailand, the heat speeds up the warming-up stage, so check the dough balls from 45 minutes. Nutrition values are for the dough only, without toppings.",
+      de:"Hefe: 1 g auf 300 g Mehl ist bewusst sehr wenig — die langsame 12-stündige Gare im Kühlschrank erledigt die Arbeit und bringt den Geschmack. Den Teig nicht früher herausnehmen. In Thailand beschleunigt die Wärme das Temperieren, daher die Teiglinge schon nach 45 Minuten prüfen. Nährwerte gelten nur für den Teig, ohne Belag.",
+      th:"ยีสต์: ใช้ 1 กรัมต่อแป้ง 300 กรัม ซึ่งน้อยมากโดยตั้งใจ — การหมักช้าในตู้เย็น 12 ชั่วโมงจะช่วยให้แป้งขึ้นและมีรสชาติดี อย่านำแป้งออกจากตู้เย็นก่อนเวลา ในประเทศไทยอากาศร้อนทำให้แป้งพักตัวเร็วขึ้น ควรตรวจดูก้อนแป้งตั้งแต่ 45 นาที ค่าโภชนาการคำนวณเฉพาะแป้งเท่านั้น ไม่รวมหน้าพิซซ่า",
+    },
+    /* index (0-based, hors {head}) -> durée par défaut en minutes */
+    timers:{
+      1:15,   // Pétrissage
+      3:720,  // Fermentation lente au réfrigérateur (12h)
+      5:60,   // Remise en température (~1h)
+      6:30,   // Préchauffage du four à 250°C
+      9:10,   // Cuisson (10 à 12 min)
     },
   },
 
